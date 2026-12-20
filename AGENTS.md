@@ -50,7 +50,8 @@ Selalu baca `SPEC.md`, `package.json`, `vite.config.ts`, `src/main.tsx`, dan `sr
 ## Aturan Animasi (`motion/react`)
 - Karakter gerak cepat dan tegas (*snappy*), bukan *fade-in* lembek.
 - Easing standar: `[0.16, 1, 0.3, 1]`, atau *spring* kaku `{ type: "spring", stiffness: 420, damping: 28 }`.
-- Durasi transisi route: `0.35s` sampai `0.55s`.
+- Durasi transisi route: `1.1s` sampai `1.4s` total (enter + hold + exit), mengikuti konstanta di `src/transition/TransitionContext.tsx`, kecuali diminta lain.
+- Easing tebasan: `[0.55, 0, 0.45, 1]` agar sapuan masuk-keluar halus, rata, dan terbaca jelas.
 - Tiga pola transisi utama:
   1. **Diagonal Slash Wipe** (`/` -> `/menu`)
   2. **Layered Ribbon Wipe** (antar halaman dari/ke `/menu`)
@@ -62,7 +63,7 @@ Selalu baca `SPEC.md`, `package.json`, `vite.config.ts`, `src/main.tsx`, dan `sr
 ## Aturan Data (`SPEC.md`)
 - `src/data/projects.ts` WAJIB tetap kosong: `export const projects: ProjectItem[] = [];` lengkap dengan tipe `ProjectCategory` (`"WEB" | "AUTOMATION" | "GAME" | "NETWORKING"`), `ProjectStatus` (`"LIVE" | "COMPLETED" | "DEVLOG" | "WIP"`), dan `ProjectItem`.
 - DILARANG mengarang proyek dummy, judul fiktif, kartu *placeholder* "Coming Soon Project 1/2/3", screenshot palsu, URL, email, atau statistik karangan.
-- Pada halaman `/projects`, tetap bangun UI penuh (tab filter kategori, layout slot miring, panel detail studi kasus lurus), dan saat array/filter kosong tampilkan *empty state* konsisten: `SLOT EMPTY` / `NO MISSIONS LOGGED YET`.
+- Pada halaman `/projects`, tetap bangun UI penuh (tab filter kategori, layout slot miring, panel detail studi kasus lurus), dan saat array/filter kosong tampilkan *empty state* konsisten: `SLOT EMPTY` / `NO PROJECTS LOGGED YET`.
 - Field email, GitHub, LinkedIn, dan CV di `src/data/profile.ts` dibiarkan string kosong siap isi.
 
 ## Alur Kerja & Verifikasi

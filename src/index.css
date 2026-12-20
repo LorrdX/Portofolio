@@ -11,3 +11,68 @@
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
+
+@layer base {
+  html {
+    background-color: var(--color-cobalt-bg);
+    color: var(--color-cobalt-text);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+}
+
+/* Hard shadow tanpa blur — elemen putih/gelap */
+@utility shadow-hard {
+  box-shadow: 5px 5px 0px var(--color-cobalt-accent);
+}
+
+@utility shadow-hard-accent {
+  box-shadow: 5px 5px 0px var(--color-cobalt-bg);
+}
+
+/* Hard shadow melebar untuk hover (dipakai statis via hover:, bukan dianimasikan) */
+@utility shadow-hard-hover {
+  box-shadow: 8px 8px 0px var(--color-cobalt-accent);
+}
+
+@utility shadow-hard-accent-hover {
+  box-shadow: 8px 8px 0px var(--color-cobalt-bg);
+}
+
+/* Skew hanya untuk judul/tombol/badge — kecilkan di layar sempit agar bebas overflow */
+@utility skew-title {
+  transform: skewX(-8deg);
+}
+
+@media (max-width: 640px) {
+  .skew-title {
+    transform: skewX(-4deg);
+  }
+}
+
+/* Tekstur sudut: dot grid halus, tidak menutupi teks */
+.dot-grid-corner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--color-cobalt-highlight) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.15;
+}
+
+.halftone-corner::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+  background-image: radial-gradient(var(--color-cobalt-accent) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+  opacity: 0.18;
+  mask-image: linear-gradient(135deg, black 0%, transparent 70%);
+}
