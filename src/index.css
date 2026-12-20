@@ -43,6 +43,15 @@
   box-shadow: 8px 8px 0px var(--color-cobalt-bg);
 }
 
+/* Hard shadow putih — elemen aksen cyan di atas latar gelap #08111f */
+@utility shadow-hard-on-dark {
+  box-shadow: 5px 5px 0px var(--color-cobalt-text);
+}
+
+@utility shadow-hard-on-dark-hover {
+  box-shadow: 8px 8px 0px var(--color-cobalt-text);
+}
+
 /* Skew hanya untuk judul/tombol/badge — kecilkan di layar sempit agar bebas overflow */
 @utility skew-title {
   transform: skewX(-8deg);

@@ -2,6 +2,8 @@ import { MotionConfig } from "motion/react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { TransitionProvider } from "./transition/TransitionContext";
 import { PageTransitionOverlay } from "./transition/PageTransitionOverlay";
+import { SfxProvider } from "./context/SfxContext";
+import { SfxToggle } from "./components/SfxToggle";
 import { HomePage } from "./pages/HomePage";
 import { MenuPage } from "./pages/MenuPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
@@ -14,7 +16,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <TransitionProvider>
+        <SfxProvider>
           <PageTransitionOverlay />
+          <SfxToggle />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/menu" element={<MenuPage />} />
@@ -24,7 +28,8 @@ export default function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </TransitionProvider>
+        </SfxProvider>
+      </TransitionProvider>
       </BrowserRouter>
     </MotionConfig>
   );

@@ -1,7 +1,9 @@
 import { usePageTransition } from "../transition/TransitionContext";
+import { useEscapeBack } from "../hooks/useEscapeBack";
 
 export function ProjectsPage() {
   const { navigateWithTransition } = usePageTransition();
+  useEscapeBack();
   return (
     <main className="relative flex min-h-screen items-center justify-center bg-cobalt-bg">
       <div className="dot-grid-corner absolute inset-0" />

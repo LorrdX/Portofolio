@@ -1,7 +1,9 @@
 import { usePageTransition } from "../transition/TransitionContext";
+import { useEscapeBack } from "../hooks/useEscapeBack";
 
 export function ProfilePage() {
   const { navigateWithTransition } = usePageTransition();
+  useEscapeBack();
   return (
     <main className="relative flex min-h-screen items-center justify-center bg-cobalt-bg">
       <div className="halftone-corner absolute top-0 left-0 h-56 w-56" />
