@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePageTransition } from "../transition/TransitionContext";
+import { playBack } from "../audio/sfxEngine";
 
 interface EscapeBackOptions {
   target?: string;
@@ -38,6 +39,7 @@ export function useEscapeBack({ target = "/menu", enabled = true }: EscapeBackOp
 
       e.preventDefault();
       navigatingRef.current = true;
+      playBack();
       navigateWithTransition(target, "ribbon");
     };
 

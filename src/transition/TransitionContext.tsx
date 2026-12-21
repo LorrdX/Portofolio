@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useReducedMotion } from "motion/react";
+import { playSlash, playRibbon } from "../audio/sfxEngine";
 
 export type TransitionVariant = "slash" | "ribbon";
 export type TransitionPhase = "idle" | "enter" | "hold" | "exit";
@@ -85,6 +86,10 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       }
       if (to === location.pathname) return;
       if (phase !== "idle") return; // tolak klik ganda saat transisi berjalan
+
+      // SFX hanya di jalur yang benar-benar dieksekusi (setelah semua guard).
+      if (nextVariant === "slash") playSlash();
+      else playRibbon();
 
       const t = TIMING[nextVariant];
       const id = ++transitionIdRef.current;

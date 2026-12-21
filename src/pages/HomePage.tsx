@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { usePageTransition } from "../transition/TransitionContext";
+import { playConfirm } from "../audio/sfxEngine";
 import { profile } from "../data/profile";
 
 export function HomePage() {
@@ -14,6 +15,7 @@ export function HomePage() {
   const startGame = () => {
     if (startRef.current || phase !== "idle") return;
     startRef.current = true;
+    playConfirm();
     if (shouldReduceMotion) {
       navigateWithTransition("/menu", "slash");
       return;

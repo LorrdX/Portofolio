@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { usePageTransition } from "../transition/TransitionContext";
+import { playBack, playConfirm, playHover } from "../audio/sfxEngine";
 
 interface MenuSlot {
   no: string;
@@ -38,9 +39,26 @@ export function MenuPage() {
       if (navigatingRef.current || phase !== "idle") return;
       navigatingRef.current = true;
       setNavigatedAway(true);
+      // Suara sesuai arah: kembali ke "/" = playBack, buka slot = playConfirm
+      if (to === "/") {
+        playBack();
+      } else {
+        playConfirm();
+      }
       navigateWithTransition(to, "ribbon");
     },
     [phase, navigateWithTransition],
+  );
+
+  // Pemilih slot: bunyi hover HANYA saat idle dan indeks benar-benar berubah.
+  // Audio di luar updater setActiveIndex agar tidak dobel saat StrictMode.
+  const selectIndex = useCallback(
+    (nextIndex: number) => {
+      if (phase !== "idle" || nextIndex === activeIndex) return;
+      playHover();
+      setActiveIndex(nextIndex);
+    },
+    [phase, activeIndex],
   );
 
   useEffect(() => {
@@ -58,10 +76,10 @@ export function MenuPage() {
       }
       if (e.key === "ArrowUp") {
         e.preventDefault();
-        setActiveIndex((i) => (i - 1 + SLOTS.length) % SLOTS.length);
+        selectIndex((activeIndex - 1 + SLOTS.length) % SLOTS.length);
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        setActiveIndex((i) => (i + 1) % SLOTS.length);
+        selectIndex((activeIndex + 1) % SLOTS.length);
       } else if (e.key === "Enter") {
         e.preventDefault();
         openSlot(SLOTS[activeIndex].to);
@@ -72,7 +90,7 @@ export function MenuPage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeIndex, openSlot]);
+  }, [activeIndex, openSlot, selectIndex]);
 
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center overflow-x-clip bg-cobalt-bg pt-20 pb-12">
@@ -102,8 +120,8 @@ export function MenuPage() {
                 >
                   <button
                     type="button"
-                    onMouseEnter={() => setActiveIndex(i)}
-                    onFocus={() => setActiveIndex(i)}
+                    onMouseEnter={() => selectIndex(i)}
+                    onFocus={() => selectIndex(i)}
                     onClick={() => openSlot(slot.to)}
                     className={`skew-title w-full cursor-pointer px-6 py-3 text-left font-display text-xl font-normal transition-transform duration-150 ${
                       isActive
