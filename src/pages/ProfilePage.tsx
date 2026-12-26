@@ -21,10 +21,6 @@ const QUICK_LINKS: QuickLink[] = [
   { label: "SKILLS", to: "/skills", no: "03" },
 ];
 
-function formatNo(n: number): string {
-  return String(n).padStart(2, "0");
-}
-
 export function ProfilePage() {
   const { phase, navigateWithTransition } = usePageTransition();
   const shouldReduceMotion = useReducedMotion() ?? false;
